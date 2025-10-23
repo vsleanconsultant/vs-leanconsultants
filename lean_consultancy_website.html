@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VS Lean Consultants — Operational Excellence & FMDS</title>
+  <meta name="description" content="VS Lean Consultants — Lean Manufacturing consultancy: Kaizen, FMDS, Built-in Quality, Dojo setup, Project execution (BIW & chassis). Founded by Lakshmikantha N." />
+  <!-- favicon: simple blue VS mark as data-uri -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23032e4a'/%3E%3Ctext x='50%25' y='55%25' font-size='28' font-family='Montserrat, Arial, sans-serif' fill='white' text-anchor='middle' font-weight='700'%3EVS%3C/text%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#032e4a;
+      --accent:#00a859;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.06);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial; margin:0; color:#0f172a; background:linear-gradient(180deg,#f7fafc 0%, #ffffff 100%); -webkit-font-smoothing:antialiased}
+    header{backdrop-filter: blur(6px); position:sticky; top:0; z-index:40; background:rgba(255,255,255,0.9); border-bottom:1px solid #e6edf3}
+    .container{max-width:1100px; margin:0 auto; padding:24px}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo-wrap{display:flex;gap:12px;align-items:center}
+    .logo-svg{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--navy),#155e75);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:Montserrat}
+    nav ul{display:flex;gap:18px;align-items:center;list-style:none;margin:0;padding:0}
+    nav a{color:var(--navy);text-decoration:none;font-weight:600}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding:72px 0}
+    .hero h1{font-family:Montserrat, sans-serif;font-size:34px;margin:0;color:var(--navy)}
+    .lead{color:var(--muted);margin-top:12px;line-height:1.6}
+    .cta{margin-top:20px;display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--navy);color:#fff}
+    .btn-ghost{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+    .stat-cards{display:flex;gap:12px;margin-top:28px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(20,40,60,0.06);min-width:120px}
+
+    .hero-visual{border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(10,20,30,0.06)}
+    .hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* right column */
+    .hero-panel{background:linear-gradient(180deg,rgba(0,168,89,0.04),rgba(3,46,74,0.02));padding:18px;border-radius:12px}
+    .panel-item{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .panel-item:last-child{margin-bottom:0}
+    .badge{width:56px;height:56px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* Services */
+    .section{padding:56px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{background:#fff;padding:14px;border-radius:12px;min-height:220px;box-shadow:0 6px 18px rgba(16,24,40,0.04);display:flex;flex-direction:column}
+    .service img{width:100%;height:120px;object-fit:cover;border-radius:10px}
+    .service h4{margin:8px 0}
+    .muted{color:var(--muted)}
+
+    /* Case studies */
+    .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .case{padding:12px;border-radius:12px;background:linear-gradient(180deg,#fff,#f8fbfa);border:1px solid #eef6f6}
+    .case img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .metric{font-size:20px;font-weight:700;color:var(--navy)}
+
+    /* Training & Blog */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .illustration{background:#fff;border-radius:12px;padding:16px;min-height:180px;display:flex;align-items:center;justify-content:center}
+    .illustration img{max-width:100%;height:auto}
+
+    /* Contact */
+    .contact-card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 12px 36px rgba(10,20,30,0.06)}
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef2;margin-top:8px}
+    form button{margin-top:12px}
+
+    footer{padding:28px 0;color:var(--muted);border-top:1px solid #eef2f6}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr; text-align:left}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .case-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:700px){
+      nav ul{display:none}
+      .hero h1{font-size:28px}
+      .grid{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo-wrap">
+          <!-- SVG logo placeholder (blue VS) -->
+          <div class="logo-svg" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" role="img">
+              <rect width="44" height="44" rx="8" fill="#032e4a" />
+              <text x="50%" y="58%" font-family="Montserrat, Arial, sans-serif" font-size="18" fill="#fff" text-anchor="middle" font-weight="700">VS</text>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:700">VS Lean Consultants</div>
+            <div style="font-size:12px;color:var(--muted)">www.vs-leanconsultants.com • Built-in Quality • FMDS • Kaizen</div>
+          </div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#training">Training</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Driving Operational Excellence through Lean Thinking</h1>
+        <p class="lead">VS Lean Consultants empower manufacturers to eliminate waste, improve productivity, and create a culture of continuous improvement — with pragmatic, hands-on implementation of Lean, FMDS, Kaizen and Built-in Quality.</p>
+        <div class="cta">
+          <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Consultation</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('case-studies').scrollIntoView({behavior:'smooth'})">View Case Studies</button>
+        </div>
+
+        <div class="stat-cards">
+          <div class="card">
+            <div style="font-size:12px;color:var(--muted)">Years Experience</div>
+            <div style="font-size:20px;font-weight:800">24+</div>
+          </div>
+          <div class="card">
+            <div style="font-size:12px;color:var(--muted)">Avg Improvement</div>
+            <div style="font-size:20px;font-weight:800">12–25%</div>
+          </div>
+          <div class="card">
+            <div style="font-size:12px;color:var(--muted)">Project Types</div>
+            <div style="font-size:20px;font-weight:800">Automobile assembly and Automotive</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <div class="hero-visual" style="margin-bottom:12px">
+          <!-- Realistic hero image (factory/process) -->
+          <img src="https://source.unsplash.com/800x500/?factory,manufacturing,assembly" alt="Factory floor with team implementing lean practices" />
+        </div>
+
+        <div style="font-weight:700;margin-bottom:8px">Services Snapshot</div>
+        <div class="panel-item"><div class="badge">5S</div><div><div style="font-weight:700">5S & Workplace Discipline</div><div class="muted">Sustainable shopfloor order</div></div></div>
+        <div class="panel-item"><div class="badge">FM</div><div><div style="font-weight:700">FMDS Implementation</div><div class="muted">Visual management & daily problem solving</div></div></div>
+        <div class="panel-item"><div class="badge">KZ</div><div><div style="font-weight:700">Kaizen Workshops</div><div class="muted">Hands-on team improvement events</div></div></div>
+      </aside>
+    </section>
+
+    <section id="services" class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+        <h2 style="margin:0">Our Services</h2>
+        <div class="muted">Turnkey lean transformation, training and project execution</div>
+      </div>
+
+      <div class="grid">
+        <div class="service">
+          <img src="https://source.unsplash.com/600x400/?process-improvement,lean,factory" alt="Lean transformation" />
+          <div style="font-size:12px;color:var(--muted)">Consulting</div>
+          <h4>Lean Transformation</h4>
+          <p class="muted">Process mapping, waste elimination, takt, line balancing and value stream transformation.</p>
+        </div>
+
+        <div class="service">
+          <img src="https://source.unsplash.com/600x400/?visual-management,board,shopfloor" alt="FMDS and visual management" />
+          <div style="font-size:12px;color:var(--muted)">Systems</div>
+          <h4>FMDS & Visual Management</h4>
+          <p class="muted">Daily management systems, visual boards, escalation routes and problem solving routines.</p>
+        </div>
+
+        <div class="service">
+          <img src="https://source.unsplash.com/600x400/?kaizen,workshop,training" alt="Kaizen and Dojo setup" />
+          <div style="font-size:12px;color:var(--muted)">Workshops</div>
+          <h4>Kaizen & Dojo Setup</h4>
+          <p class="muted">Facilitated Kaizen events and establishment of hands-on learning Dojos for skills development.</p>
+        </div>
+
+        <div class="service">
+          <img src="https://source.unsplash.com/600x400/?quality,inspection,operator" alt="Built-in quality" />
+          <div style="font-size:12px;color:var(--muted)">Quality</div>
+          <h4>Built-in Quality Mindset</h4>
+          <p class="muted">Operator ownership, defect prevention techniques, Jikotei Kanketsu coaching.</p>
+        </div>
+
+        <div class="service">
+          <img src="https://source.unsplash.com/600x400/?leadership,training,manager" alt="Leadership and problem solving" />
+          <div style="font-size:12px;color:var(--muted)">Training</div>
+          <h4>Leadership & Problem Solving</h4>
+          <p class="muted">A3, PDCA, 8D and structured problem solving for supervisors and managers.</p>
+        </div>
+
+        <div class="service">
+          <img src="https://source.unsplash.com/600x400/?assembly,line,production" alt="Project execution" />
+          <div style="font-size:12px;color:var(--muted)">Project</div>
+          <h4>Project Execution (BIW & Chassis)</h4>
+          <p class="muted">Line design, launch support, quality gates and cross-functional project leadership.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-studies" class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+        <h2 style="margin:0">Case Studies</h2>
+        <div class="muted">Real results — measurable impact</div>
+      </div>
+
+      <div class="case-grid">
+        <div class="case">
+          <img src="https://source.unsplash.com/600x400/?automotive,factory,assembly" alt="Automotive supplier" />
+          <div style="font-size:12px;color:var(--muted)">Automotive Supplier</div>
+          <div style="margin-top:8px;font-weight:700">Assembly line optimisation</div>
+          <div style="margin-top:12px" class="metric">-15% defect rate</div>
+          <div class="muted" style="margin-top:8px">Reduced defects and improved first-pass yield through FMDS, poka-yoke and standard work.</div>
+        </div>
+
+        <div class="case">
+          <img src="https://source.unsplash.com/600x400/?factory,5s,workplace" alt="Component manufacturer" />
+          <div style="font-size:12px;color:var(--muted)">Component Manufacturer</div>
+          <div style="margin-top:8px;font-weight:700">5S & Visual Management</div>
+          <div style="margin-top:12px" class="metric">+20% efficiency</div>
+          <div class="muted" style="margin-top:8px">Implemented 5S, visual controls and daily audits — quicker changeovers and less waste.</div>
+        </div>
+
+        <div class="case">
+          <img src="https://source.unsplash.com/600x400/?workshop,fabrication,downtime" alt="SME fabrication" />
+          <div style="font-size:12px;color:var(--muted)">SME Fabrication</div>
+          <div style="margin-top:8px;font-weight:700">Daily Management Rollout</div>
+          <div style="margin-top:12px" class="metric">-25% operating cost</div>
+          <div class="muted" style="margin-top:8px">Structured daily management and problem resolution reduced downtime and scrap.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="training" class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+        <h2 style="margin:0">Training Programs & Workshops</h2>
+        <div class="muted">Practical, shopfloor-focused learning</div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h4>Built-in Quality Mindset Workshop</h4>
+          <p class="muted">Two-day interactive workshop focusing on operator ownership, immediate countermeasures, and error-proofing techniques.</p>
+
+          <h4 style="margin-top:16px">FMDS Implementation Course</h4>
+          <p class="muted">Hands-on implementation of visual boards, escalation triggers and daily huddles to sustain improvements.</p>
+
+          <h4 style="margin-top:16px">Dojo Establishment</h4>
+          <p class="muted">Design and setup of a practical skills Dojo for repeated practice of standardised tasks and simulations.</p>
+        </div>
+
+        <div class="contact-card">
+          <div style="font-weight:700">Quick Assessment</div>
+          <p class="muted">Answer 3 quick questions and we will suggest the best starting program for your shopfloor.</p>
+          <form onsubmit="event.preventDefault(); alert('Thank you — we will contact you. (This form is demo only)')">
+            <label>Company name
+              <input type="text" required placeholder="Your company" />
+            </label>
+            <label style="display:block;margin-top:8px">Estimated plant size (employees)
+              <input type="text" required placeholder="e.g. 120" />
+            </label>
+            <label style="display:block;margin-top:8px">Main challenge
+              <input type="text" required placeholder="e.g. high defects" />
+            </label>
+            <button class="btn btn-primary" type="submit">Get Recommendation</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div style="display:flex;gap:18px;align-items:flex-start">
+        <div style="flex:1">
+          <h2>Contact</h2>
+          <p class="muted">Ready to start a transformation? Fill the form or reach out directly.</p>
+
+          <div style="margin-top:12px">
+            <strong>Lakshmikantha N</strong><div class="muted">Lean Consultant & Trainer</div>
+            <div style="margin-top:8px" class="muted">Phone: +91 9964056555</div>
+            <div class="muted">Email: vsleanconsultants@gmail.com</div>
+            <div class="muted">Location: Bangalore, India</div>
+            <div style="margin-top:8px" class="muted">Domain: <a href="https://www.vs-leanconsultants.com">www.vs-leanconsultants.com</a></div>
+          </div>
+        </div>
+
+        <div style="width:420px">
+          <div class="contact-card">
+            <form onsubmit="event.preventDefault(); alert('Thank you — we will contact you. (Demo only)')">
+              <label>Name
+                <input type="text" required placeholder="Your name" />
+              </label>
+              <label style="display:block;margin-top:8px">Company
+                <input type="text" required placeholder="Company" />
+              </label>
+              <label style="display:block;margin-top:8px">Email
+                <input type="email" required placeholder="you@company.com" />
+              </label>
+              <label style="display:block;margin-top:8px">Message
+                <textarea rows="4" placeholder="Tell us about your challenge"></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit">Send Message</button>
+            </form>
+
+            <div style="margin-top:12px;font-size:13px;color:var(--muted)">Or call/WhatsApp: <strong>+91 9964056555</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-weight:700">VS Lean Consultants</div>
+        <div class="muted" style="font-size:13px">Copyright © 2025 VS Lean Consultants — All rights reserved</div>
+      </div>
+      <div class="muted">Made for manufacturing leaders • <a href="#contact">Get in touch</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth internal link behavior
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
